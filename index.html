@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f9fbfc">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Kursboard · Kurssaal</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="app.webmanifest">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="pdf.js"></script>
+  <script defer src="kurs.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="icon.svg" width="36" height="36" alt=""><span>Kursboard</span><button id="roster" title="Excel-Import und Platzbelegung" aria-label="Belegung"><i data-icon="Sheet"></i><span>Belegung</span></button></div>
+  <div id="searchBox">
+    <i data-icon="Search"></i><input id="search" type="search" autocomplete="off" placeholder="Name oder Platznummer suchen" aria-label="Name oder Platznummer suchen" role="combobox" aria-controls="results" aria-expanded="false" aria-autocomplete="list"><kbd>⌘ K</kbd>
+    <div id="results" role="listbox" hidden></div>
+  </div>
+  <nav>
+    <button id="journal" aria-label="Protokoll" title="Protokoll"><i data-icon="History"></i><span>Protokoll</span></button>
+    <button id="pdf" class="primary" aria-label="PDF-Export" title="PDF-Export"><i data-icon="FileDown"></i><span>PDF-Export</span></button>
+    <button id="more" aria-label="Einstellungen" title="Einstellungen und Daten"><i data-icon="Settings"></i></button>
+  </nav>
+</header>
+<main>
+<section id="view" aria-label="3D-Ansicht">
+  <div id="stage"></div>
+  <div id="labels"></div>
+  <div id="thermal" hidden></div>
+  <div class="float" id="heatOptions" hidden>
+    <label for="heatMode"><i data-icon="Flame"></i>Heatmap</label>
+    <select id="heatMode" aria-label="Heatmap">
+      <option value="off">Aus</option><option value="cool">Cooldown</option><option value="sum">Kumulativ</option>
+    </select>
+    <select id="duration" aria-label="Cooldown nach Reparatur" hidden>
+      <option value="7">7 Tage</option><option value="14">14 Tage</option><option value="30" selected>30 Tage</option><option value="60">60 Tage</option><option value="90">90 Tage</option>
+    </select>
+  </div>
+  <div class="float" id="heatKey" title="Blau zeigt Bereiche ohne Defekte. Je mehr Meldungen sich überlagern, desto intensiver wird das Rot." hidden><span>0</span><span class="scale"></span><b>hoch</b></div>
+  <div id="filters" class="float">
+    <button id="occupied" aria-pressed="false" title="Besetzte Plätze blau markieren"><i data-icon="Users"></i>Besetzt <b></b></button>
+    <span class="divider"></span>
+    <button id="faults" aria-pressed="false" title="Defekte Geräte rot markieren"><i data-icon="Wrench"></i>Defekte <b></b></button>
+    <button id="openFaults" aria-label="Offene Defekte" title="Offene Defekte auflisten"><i data-icon="List"></i><span>Liste</span></button>
+  </div>
+  <div id="caption" class="float"><i data-icon="Tags"></i><span>Beschriftung</span><strong>Aus</strong><i data-icon="ChevronDown"></i>
+    <select aria-label="Beschriftung"><option value="0">Aus</option><option value="1">Platznummer</option><option value="2">Name</option></select>
+  </div>
+  <button id="back" class="float" hidden><i data-icon="ArrowLeft"></i>Zurück zum Saal</button>
+  <div id="brightness" class="float">
+    <i data-icon="Sun"></i><input aria-label="Umgebungslicht" type="range" min="0" max="140" value="100" step="1" id="light">
+    <span class="divider"></span><button id="lamps" aria-pressed="false" title="Alle Arbeitslampen" aria-label="Alle Arbeitslampen"><i data-icon="LampDesk"></i></button>
+  </div>
+  <div id="views" class="float">
+    <button data-view="raum" aria-pressed="true"><i data-icon="Box"></i>Saal</button>
+    <button data-view="plan"><i data-icon="Scan"></i>Grundriss</button>
+    <button data-view="innen"><i data-icon="Eye"></i>Innenraum</button>
+    <button id="analyze" aria-label="Zeitachse und Heatmap" title="Zeitachse und Heatmap" aria-pressed="false"><i data-icon="ChartLine"></i><span>Zeitachse</span></button>
+  </div>
+  <div id="zoom" class="float">
+    <button id="plus" aria-label="Vergrößern" title="Vergrößern"><i data-icon="Plus"></i></button>
+    <button id="minus" aria-label="Verkleinern" title="Verkleinern"><i data-icon="Minus"></i></button>
+    <button id="reset" aria-label="Ansicht zurücksetzen" title="Ansicht zurücksetzen"><i data-icon="Focus"></i></button>
+  </div>
+  <div id="loading" role="status"><img src="icon.svg" width="44" height="44" alt="">Kurssaal wird geladen …</div>
+</section>
+<aside id="panel" hidden></aside>
+</main>
+<section id="timeline" hidden aria-label="Zeitachse für Defekte und Reparaturen">
+  <div class="dateControls">
+    <button class="icon" id="earlier" title="Voriges Ereignis" aria-label="Voriges Ereignis"><i data-icon="ChevronLeft"></i></button>
+    <input id="asOf" type="date" aria-label="Stichtag">
+    <button class="icon" id="later" title="Nächstes Ereignis" aria-label="Nächstes Ereignis"><i data-icon="ChevronRight"></i></button>
+    <button id="today">Heute</button>
+  </div>
+  <div class="totals">
+    <button id="pastOpen"><b>0</b> offen</button>
+    <button id="pastFixed"><b>0</b> repariert</button>
+    <button id="allEvents"><i data-icon="List"></i>Alle Ereignisse</button>
+  </div>
+  <button class="icon" id="endTime" aria-label="Zeitachse schließen" title="Zeitachse schließen"><i data-icon="X"></i></button>
+  <div class="track">
+    <div id="marks" aria-hidden="true"></div>
+    <input id="scrub" aria-label="Zeitachse durchlaufen" type="range" min="0" step="1">
+    <div class="between"><small id="firstDay"></small><small id="lastDay"></small></div>
+  </div>
+  <div class="eventLine">
+    <button id="eventInfo"></button>
+    <small id="heatNote"></small>
+  </div>
+</section>
+<dialog id="dialog" aria-labelledby="modalTitle"></dialog>
+<div id="toast" role="status" hidden></div>
+<input type="file" id="workbook" accept=".xlsx,.xls" hidden>
+<input type="file" id="restore" accept=".json,application/json" hidden>
+<noscript>Bitte JavaScript aktivieren.</noscript>
+</body></html>
