@@ -319,3 +319,241 @@ dialog .preview{max-height:26dvh}
 #today:disabled{opacity:.55}
 #settingsGrid button[aria-checked=false]{color:#526675}
 @media(max-width:390px){#controlsMenu{white-space:normal}}
+
+/* Argos navigation and course records */
+header{gap:16px}
+.brand{font-size:23px;letter-spacing:-1px;gap:9px}
+#sections{gap:2px;flex-shrink:0}
+#sections button{padding-inline:11px;color:#49616d}
+#sections button[aria-pressed=true],.seg button[aria-pressed=true],.filters button[aria-pressed=true]{color:#006d69;background:#dcf4f0}
+#sections svg,.actions svg,.seatLinks svg{width:17px;height:17px}
+#utilities{gap:5px}
+#roster{margin:0}
+#searchBox{position:relative;left:auto;transform:none;width:auto;flex:1;max-width:470px;min-width:0}
+#results{max-height:min(480px,65dvh)}
+#results button{overflow-wrap:anywhere}
+#results b{max-width:68%;text-align:left;overflow-wrap:anywhere}
+#search{width:100%;min-width:0}
+#assignment{margin:16px 0 4px}
+.seatLinks{display:flex;align-items:center;margin-bottom:12px;gap:3px;flex-wrap:wrap}
+.seatLinks button{color:#006e6a;padding:6px;min-height:32px;font-size:12px;gap:5px}
+.seatLinks #numbers{margin-left:auto}
+.serial,.record small,.identity small{display:block;overflow-wrap:anywhere}
+.serial{font-size:11px}
+#workspace{position:absolute;inset:0;z-index:3;overflow:auto;background:#f3f6f8;overscroll-behavior:contain}
+.managing :is(#view,#panel){visibility:hidden}
+.content{width:min(1070px,100%);margin:0 auto;padding:32px 28px max(56px,env(safe-area-inset-bottom))}
+.pageHead,.actions,.filters,.seg,.identity,.photoEdit,.toolLine,#gradeBar,.legend{display:flex;align-items:center;gap:10px}
+.pageHead{justify-content:space-between;margin-bottom:22px;gap:16px;flex-wrap:wrap}
+.pageHead h1{font-size:28px;letter-spacing:-1px;overflow-wrap:anywhere}
+.pageHead>div,.identity>div,.record>*,.toolLine>.record{min-width:0}
+.pageHead p{margin-top:5px}
+.actions,.filters{flex-wrap:wrap;gap:6px}
+.actions button,.actions .btn{min-height:37px}
+.seg{gap:4px;padding-bottom:13px}
+.seg button{color:#536b78}
+.seg button[aria-pressed=true]{background:#d6eeeb}
+.filters{gap:3px;padding-bottom:12px}
+.filters button{gap:7px;min-height:34px;padding:0 10px}
+.filters b{font-size:11px;font-variant-numeric:tabular-nums;color:#4a6b75}
+.sheet{background:white;border:1px solid #dfe7ea;border-radius:17px;padding:20px 24px;margin-bottom:16px;box-shadow:0 3px 7px #11364704}
+.sheet h2{font-size:18px;letter-spacing:-.4px;margin:6px 0 10px}
+.sheet h3{margin:14px 0 3px}
+.record,.toolLine,.logline,.batchList>.between{border-top:1px solid #e6edef}
+.record{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;gap:12px;padding:14px 7px;font-size:13px;color:#496270;font-weight:450;white-space:normal;border-radius:0;overflow-wrap:anywhere}
+.record:first-child,.batchList>.between:first-child{border-top:0}
+.record:hover{background:#f1f8f8}
+.record>svg{width:16px;color:#72909a}
+.record>div:first-child,.record>strong{flex:1.55}
+.record>span:not(.pill),.record>.progress{flex:1}
+.record>.pill{margin-right:12px}
+#workspace strong,.identity strong{font-weight:630;color:var(--ink);font-size:14px}
+.toolLine>.record{border:0;flex:1}
+.toolLine>.record>strong{flex:.75}
+.toolLine .record .pill{min-width:92px;justify-content:center}
+.toolLine .secondary{min-height:32px;font-size:12px}
+.identity{min-width:0;text-align:left;gap:12px;overflow-wrap:anywhere}
+.avatar{display:grid;place-items:center;width:39px;height:39px;border-radius:50%;background:#e2f1f1;color:#176561;font-size:13px;font-weight:680;flex:none;object-fit:cover}
+.profile .avatar,#photoView .avatar{width:66px;height:66px;font-size:19px}
+#workspace .profile .identity strong{font-size:22px;letter-spacing:-.65px}
+.profile .actions{margin-top:20px}
+.memo,.logline div{white-space:pre-wrap;overflow-wrap:anywhere}
+.memo{margin:12px 0 20px}
+.logline{display:flex;align-items:baseline;gap:18px;padding:13px 0;font-size:13px}
+.logline small{flex:none;font-variant-numeric:tabular-nums}
+.backLink{padding:0 6px;margin-bottom:12px;color:#46616f}
+.pill{display:inline-flex;align-items:center;font-size:12px;font-weight:580;padding:5px 10px;border-radius:7px;background:#eef3f6;color:#436071;white-space:nowrap;line-height:1.25}
+.pill.ok{background:#dcf6ef;color:#00665d}
+.pill.warn{background:#fff0d6;color:#925509}
+.pill.bad,.formError{background:#ffedef;color:#a42238}
+.formError{padding:10px;border-radius:8px}
+.pair{display:flex;gap:12px}
+#editForm select,#gradeBar select{font:inherit;background:white;border:1px solid #ccd8df;border-radius:9px;padding:10px;min-width:0;min-height:42px;width:100%;color:var(--ink)}
+#editForm input[type=checkbox]{width:17px;min-height:17px;accent-color:var(--a)}
+#editForm .photoEdit{flex-wrap:wrap}
+#editForm .btn{cursor:pointer}
+#editForm .row{flex-wrap:wrap}
+.batchList>.between{padding:9px 0}
+#editForm [data-score]{max-width:100%}
+#editForm .batchList [data-score]{width:132px;flex:none}
+.metrics{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin:18px 0 22px}
+.metrics>div{display:flex;flex-direction:column;justify-content:space-between;gap:3px}
+#workspace .metrics strong{font-size:22px;font-weight:600;letter-spacing:-.7px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.bars{display:flex;gap:9px;justify-content:space-around;align-items:flex-end;margin-bottom:12px;padding:10px 0 4px;overflow-x:auto}
+.bars>div{flex:1;text-align:center;min-width:62px;font-size:12px}
+.bars i,.progress span{display:block;background:var(--a);border-radius:5px 5px 0 0;margin:6px auto}
+.bars i{max-width:130px}
+.bars small{font-size:10px;white-space:nowrap}
+.progress{background:#e7eff0;height:6px;max-width:200px;border-radius:5px;overflow:hidden}
+.progress span{margin:0;border-radius:5px;height:100%}
+#gradeBar{padding:9px var(--pad);background:white;flex-wrap:wrap;gap:9px;border-bottom:1px solid var(--line);font-size:12px;justify-content:center}
+#gradeBar select{width:auto;max-width:230px;padding:7px;min-height:34px}
+#gradeBar button{padding:6px;gap:5px;font-size:12px;min-height:34px}
+.legend{gap:6px;color:#526778}
+.legend i{width:86px;height:8px;border-radius:6px;background:linear-gradient(to right,#cd3045,#ffc742,#009d7a)}
+.scoring :is(#filters,#caption,#analyze){display:none}
+.scoring #thermal .heatSurface{opacity:.83}
+@media(max-width:1260px){
+  #utilities button:not(#more){width:38px;padding:0}
+  #utilities span{display:none}
+  #sections button{padding-inline:9px}
+  header{gap:13px}
+}
+@media(max-width:1010px){
+  #sections svg,#searchBox kbd{display:none}
+  #sections button{padding:0 8px;font-size:12px}
+  header{gap:9px}
+  #utilities{gap:1px}
+  #search::placeholder{font-size:12px}
+}
+@media(max-width:850px){
+  header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;gap:5px 11px;padding:8px 13px 5px;min-height:0;flex:none}
+  #sections{grid-column:1/-1;grid-row:2;justify-content:center}
+  #sections button{flex:1;max-width:205px;min-height:32px;gap:6px}
+  #sections svg{display:block;width:16px;height:16px}
+  header .brand span{display:inline}
+  #utilities{grid-column:3}
+  #utilities button:not(#more){width:34px}
+  #searchBox{max-width:none;grid-column:2}
+  #results{left:0;width:100%;min-width:300px}
+  .content{padding:20px 14px 60px}
+  .sheet{padding:15px}
+  .record{gap:8px;flex-wrap:wrap}
+  .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pageHead h1{font-size:24px}
+  #gradeBar{gap:4px;padding:5px}
+  #gradeBar select{max-width:45%;font-size:12px}
+}
+@media(max-width:610px){
+  header .brand span{display:none}
+  #results{left:-43px;width:calc(100vw - 26px);min-width:0}
+  #sections button{padding:0 4px}
+  #workspace .profile .identity strong{font-size:17px}
+  .profile .avatar,#photoView .avatar{width:44px;height:44px;font-size:14px}
+  .profile .between,.sheet>.between{flex-wrap:wrap}
+  .pageHead{gap:10px;margin-bottom:14px}
+  .pageHead .actions button,.sheet .actions button,.toolLine .secondary{padding:0 9px;font-size:12px}
+  .record>div:first-child,.record>strong{flex-basis:60%}
+  .record>span:not(.pill){font-size:11px;text-align:right}
+  .record .pill{margin-right:0}
+  .record>svg,.toolLine .secondary svg,.progress{display:none}
+  .toolLine>.record>strong{flex-basis:42%}
+  .toolLine .record>span:not(.pill){flex-basis:100%;text-align:left}
+  .logline{display:block}
+  #workspace .metrics strong{font-size:18px}
+  #gradeBar .legend i{width:45px}
+  #gradeBar #scoreCount{flex-basis:100%;text-align:center;order:5;font-size:11px}
+  #gradeBar button svg{display:none}
+  .bars{justify-content:flex-start}
+  .filters button{font-size:12px;padding:0 7px}
+}
+@media(max-width:420px){
+  #sections svg{display:none}
+  .pageHead .actions button{padding:0 7px}
+  header{gap:5px 6px}
+  #results{left:-38px}
+  #editForm .batchList [data-score]{width:110px}
+  .pair{flex-wrap:wrap}
+  .pair>.field{min-width:132px}
+}
+.basicGrid.scores{background:#617990}
+.sheet .record .identity small,.sheet .record .identity strong{overflow-wrap:anywhere}
+#dialog .hgroup h2,#results span{overflow-wrap:anywhere}
+#toast{pointer-events:none}
+@media(max-width:670px){
+ .rosterSheet .record,.scoresSheet .record{display:grid;grid-template-columns:1fr auto;gap:7px 12px;padding:12px 0}
+ .rosterSheet .record>.identity,.scoresSheet .record>.identity{grid-column:1;grid-row:1}
+ .rosterSheet .record>span:nth-child(2),.scoresSheet .record>span:nth-child(2){grid-column:2;grid-row:1;white-space:nowrap}
+ .rosterSheet .record>span:nth-child(3),.scoresSheet .record>span:nth-child(3){text-align:left;padding-left:51px}
+ .rosterSheet .record>svg,.scoresSheet .record>svg{display:none}
+ .scoresSheet .pill{justify-self:end}
+ .rosterSheet .record>span,.scoresSheet .record>span{font-size:12px}
+ .bars{justify-content:flex-start;gap:5px}
+ .bars>div{min-width:55px}
+}
+@media(max-width:375px){
+ #filters button{gap:2px;padding:0 4px}
+ #filters{gap:0}
+ #caption{padding:0 4px}
+ #caption strong{font-size:11px;max-width:54px}
+}
+
+/* Transfers, course-wide grading and individual notices */
+.dataset{padding:16px;background:#eff8f7;border-radius:13px}
+.dataset p{margin:5px 0 12px}
+.dataset .actions button{flex:1;padding-inline:9px;font-size:12px}
+.summaryGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;font-size:13px}
+.summaryGrid b{font-variant-numeric:tabular-nums;color:#00716b}
+#dialog .row input[type=checkbox],#dialog .row input[type=radio],#editForm .penColors input[type=radio]{width:17px;min-height:17px;flex:none;accent-color:var(--a)}
+.batchBar{display:flex;align-items:end;gap:6px;flex-wrap:wrap;background:#f0f7f7;padding:12px;border-radius:12px}
+.batchBar .field{min-width:150px}
+.batchBar button{min-height:42px}
+.batchBar button.secondary{background:#fff;color:var(--a)}
+.batchBar button:hover{background:#e2eeef}
+#editForm:has(.batchBar) .batchList{max-height:37dvh}
+.penColors{display:flex;gap:12px;border:0;padding:0;margin:0}
+.penColors legend{font-size:13px;font-weight:570;margin-bottom:8px}
+.penColors label{cursor:pointer;flex:1;padding:10px 12px;border:1px solid var(--line);border-radius:11px;display:flex;align-items:center;gap:9px;font-weight:600}
+.pill.yellow,.penColors .yellow:has(input:checked){color:#785006;background:#fff2b0;border-color:#e6b527}
+.penColors .red:has(input:checked){background:#ffedef;border-color:#e95666;color:#a42238}
+#editForm .penColors .yellow input{accent-color:#b77c00}
+#editForm .penColors .red input{accent-color:#d52b42}
+.penaltyNote{white-space:pre-wrap;color:var(--ink);margin-top:4px}
+#excelImport .actions{justify-content:flex-start}
+#excelImport .photoSource{padding:13px;border-radius:12px;background:#f3f7f9}
+.photoSource .row{margin-top:9px}
+#excelSheet select{max-width:100%;border:1px solid var(--line);border-radius:8px;background:white;min-height:37px;font:inherit;color:var(--ink);padding:6px}
+#columnOptions summary{cursor:pointer;color:var(--a);font-size:13px;font-weight:580;padding:10px 0 3px}
+#columnFields{margin-top:10px}
+#columnFields .row{font-size:13px}
+#excelPreview:empty{display:none}
+#excelPreview .preview,#excelPreview .formError{margin-top:10px}
+#excelPreview small{display:block}
+#excelPreview .avatar{margin-bottom:5px}
+#excelPreview .formError{color:#982937;font-size:13px;line-height:1.55}
+@media(max-width:610px){
+ .seg{flex-wrap:wrap;gap:4px}
+ .seg button{padding-inline:7px;min-height:34px;font-size:12px}
+ .batchBar .field{flex-basis:100%}
+ .batchBar button{min-height:34px;font-size:12px}
+ #excelImport .actions button,.dataset .actions button{font-size:12px}
+ .summaryGrid{gap:9px;font-size:12px}
+}
+#confirmExcel{position:sticky;bottom:0;box-shadow:0 6px 0 6px white,0 -6px 14px #ffffffdb}
+#editForm .batchList select[data-score]{width:179px}
+@media(max-width:500px){
+ #editForm .batchList>.between{flex-wrap:wrap}
+ #editForm .batchList select[data-score]{width:100%}
+ #excelPreview .preview th:first-child{width:44px}
+ #excelPreview .preview th,#excelPreview .preview td{padding:7px 5px}
+ #excelPreview .preview th{font-size:11px}
+}
+
+/* Optional connection to the local Codex session */
+.mcpScope{display:flex;gap:11px;align-items:flex-start;font-size:14px;font-weight:600;cursor:pointer}
+.mcpScope small{display:block;color:var(--muted);font-size:12px;line-height:1.45;font-weight:450;margin-top:3px}
+#mcpSite{overflow-wrap:anywhere}
+#more.mcpOn{position:relative;background:var(--tint);color:var(--a)}
+#more.mcpOn:after{content:'';position:absolute;right:0;top:0;width:9px;height:9px;border-radius:50%;background:#00836f;border:2px solid white}
+#mcpMenu.connected{background:var(--tint);color:var(--a)}
+#dialog .mcpScope input[type=checkbox]{width:17px;height:17px;min-height:17px;margin:1px 0 0;flex:none;accent-color:var(--a);cursor:pointer}
