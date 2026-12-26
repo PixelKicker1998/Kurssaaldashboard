@@ -1,5 +1,5 @@
 const PREFIX='argos:'+self.registration.scope+':';
-const CACHE=PREFIX+'6';
+const CACHE=PREFIX+'7';
 const paths=['./','index.html','app.webmanifest','style.css','pdf.js','kurs.js','import-worker.js','excel.js','Platzbelegung.xlsx','icon.svg','icon-192.png','icon-512.png','inter.woff2','Vera.ttf','saal.glb'];
 self.addEventListener('install',event=>event.waitUntil(
   caches.open(CACHE).then(cache=>cache.addAll(paths)).then(()=>self.skipWaiting())

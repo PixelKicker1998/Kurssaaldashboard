@@ -33,6 +33,24 @@ Die App speichert Daten im jeweiligen Browserprofil. Sie hat kein gemeinsames Be
 
 Ersetze geänderte Dateien im selben Repository. Wenn du selbst Änderungen vornimmst, erhöhe auch die Versionsnummer in sw.js, damit die Offline-Kopie erneuert wird. Öffne die App online und lade sie nach der Aktualisierung erneut. Bei einer Fehlerseite prüfe zuerst, ob **index.html** direkt im gewählten Veröffentlichungsordner liegt.
 
+## WebMCP im Browser
+
+1. **Einstellungen → WebMCP** öffnen. „Verfügbar“ bedeutet, dass dieses Fenster die WebMCP-API bereitstellt. Der Agent muss ebenfalls WebMCP unterstützen und mit genau diesem Fenster arbeiten. Ob ein Agent verbunden ist, erkennt Argos erst an einer Anfrage.
+2. Für Kursübersicht und Abgabestatistik reichen die Standardeinstellungen. Weitere Bereiche bei Bedarf anhaken und **WebMCP aktivieren** wählen. Die Freigabe gilt für Agenten mit Zugriff auf diese Seite und ist nicht auf Codex beschränkt. Inhalte können vom jeweiligen KI-Anbieter verarbeitet werden. Keine vertraulichen Angaben in Aufgabentiteln oder freigegebenen Defekttexten verwenden.
+3. Das Zahnrad mit grünem Punkt zeigt eine aktive KI-Freigabe an. Über **WebMCP → WebMCP beenden** kannst du den Zugriff widerrufen oder unter WebMCP die Anzahl der Aufrufe und die registrierten Werkzeuge prüfen. Die Freigabe endet nach 30 Minuten, beim Neuladen und beim Datensatzwechsel. Sie wird nicht exportiert.
+4. Wenn „Nicht verfügbar“ erscheint, unterstützt das aktuelle Fenster die API nicht oder sie ist abgeschaltet. Für die alternative Verbindung **Codex verbinden** wählen. Diese benötigt den lokalen Helfer. WebMCP selbst benötigt keinen MCP-Server oder Code. Die installierte App und andere Browserprofile können unterschiedliche Datenbestände haben.
+
+| Freigabe | Beispiel |
+| --- | --- |
+| Übersicht | „Vergleiche die Bestehensquoten von Test A und Test B.“ |
+| Geräte und Defekte | „Welche Lampen hatten im letzten Monat Defekte?“ |
+| Saal steuern | „Zeige Platz 17.“ |
+| Geräte und Saal | „Öffne eine kumulative Heatmap für Plätze mit mindestens zwei Defekten im letzten Monat.“ Die Karte bezieht sich auf das Meldedatum. Beim Schließen der Zeitachse wird der Filter entfernt. |
+| Studenten und Saal | „Zeige die Straftestate auf den damaligen Sitzplätzen.“ |
+| Entwürfe | „Bereite eine Defektmeldung für die Lampe an Platz 8 vor.“ Reparaturentwürfe benötigen zusätzlich Gerätezugriff. |
+
+Defektmeldungen und Reparaturen müssen in Argos geprüft und gespeichert werden. PDF-Berichte öffnen sich zur Vorschau. Der Download bleibt eine manuelle Aktion. Eine Freigabe für WebMCP ändert die Einstellungen des lokalen MCP-Servers nicht.
+
 ## Codex verbinden
 
 Unter **Einstellungen → Codex verbinden** die angezeigte Webadresse ablesen. In Codex im eingerichteten Projekt mit „Verwende argos_verbinden für meine Argos-Adresse und zeige mir den Code“ einen Code anfordern. Die Adresse angeben und den Code innerhalb von fünf Minuten selbst in Argos eingeben. Die Verbindung läuft höchstens 30 Minuten. Freigaben für Geräte, Profile und Bedienung sind optional. Antworten können im Codex-Chat verarbeitet werden. Änderungen an Defekten und Reparaturen müssen in Argos bestätigt werden.

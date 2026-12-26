@@ -557,3 +557,10 @@ header{gap:16px}
 #more.mcpOn:after{content:'';position:absolute;right:0;top:0;width:9px;height:9px;border-radius:50%;background:#00836f;border:2px solid white}
 #mcpMenu.connected{background:var(--tint);color:var(--a)}
 #dialog .mcpScope input[type=checkbox]{width:17px;height:17px;min-height:17px;margin:1px 0 0;flex:none;accent-color:var(--a);cursor:pointer}
+#webMenu{justify-content:flex-start;gap:8px}
+#webMenu.connected{color:var(--a);background:var(--tint)}
+#webStatus{margin-left:auto;font-size:12px;color:var(--muted)}
+.connected #webStatus{color:var(--a)}
+.webTools summary{cursor:pointer;font-size:14px;font-weight:600}
+.webTools code{display:block;font-size:12px;padding:4px 0}
+#webCalls{overflow-wrap:anywhere}
