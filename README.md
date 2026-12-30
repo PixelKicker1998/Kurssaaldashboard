@@ -4,6 +4,10 @@ Die fertige PWA enthält das 3D-Modell mit 63 Plätzen, Studentenprofile, Winkel
 
 **Update einer bestehenden Installation** – Zuerst eine Sicherung herunterladen. Die Dateien im bestehenden Repository bei gleicher Adresse ersetzen. Nach der Bereitstellung die Website bei Bedarf zweimal online neu laden, bis Argos erscheint.
 
+## Techniker-App und optionale Synchronisierung
+
+Den Unterordner **companion/** unverändert mit hochladen. Unter **GitHub-Sync.md** findest du die Einrichtung für das separate private Daten-Repository. Editor und Keydateien niemals mit veröffentlichen.
+
 ## Veröffentlichen
 
 1. Entpacke die ZIP-Datei. Öffne den Ordner, in dem **index.html** liegt.
@@ -21,7 +25,7 @@ Die [GitHub-Anleitung zur Veröffentlichung aus einem Branch](https://docs.githu
 
 ## Kursdaten übernehmen
 
-Die App speichert Daten im jeweiligen Browserprofil. Sie hat kein gemeinsames Benutzerkonto und synchronisiert keine Daten zwischen Geräten. Eine neue Webadresse hat einen eigenen Datenbestand gegenüber der bisherigen lokalen App.
+Die App speichert Daten im jeweiligen Browserprofil. Sie hat kein gemeinsames Benutzerkonto und synchronisiert nur bei eingerichteter GitHub-Verbindung die technischen Reparaturstände. Eine neue Webadresse hat einen eigenen Datenbestand gegenüber der bisherigen lokalen App.
 
 1. Wähle in deiner bisherigen lokalen App **Zahnrad → Datensatz exportieren** (in früheren Versionen **Sicherung herunterladen**).
 2. Öffne die neue App dort, wo du sie dauerhaft nutzen möchtest. Falls du die PWA installieren möchtest, installiere sie vor dem Import.
@@ -62,7 +66,7 @@ Benötigt den separaten lokalen Argos-MCP-Helfer auf demselben Rechner wie der B
 - Unter **Studenten** über **Student hinzufügen** ein Profil anlegen oder die Belegung aus Excel importieren. Matrikelnummer, Foto und Notizen lassen sich über **Bearbeiten** ergänzen. Fotos werden lokal quadratisch zugeschnitten und als JPEG gespeichert.
 - Profile haben eine feste interne Kennung. Ändere einen Namen im Profil, wenn es sich um dieselbe Person handelt. Bei einem Platzwechsel im Profil einen freien Platz wählen oder am Zielplatz **Profil zuordnen** bzw. **Profil wechseln** nutzen. Gleichnamige Personen nach dem Excel-Import über die Matrikelnummer prüfen. Ein Excel-Blatt mit nur Namen und Plätzen kann sie nicht eindeutig unterscheiden.
 - **Alle Namen zurücksetzen** gibt die Plätze frei. Profile und die Ausgabe von Winkelstücken bleiben erhalten. Wer den Kurs verlässt, kann über **Bearbeiten** archiviert werden, sobald alle Geräte zurückgebucht sind.
-- Unter **Winkelstücke** ein Gerät mit eindeutiger Nummer anlegen. **Ausgegeben** erfordert ein aktives Profil. **Im Lager** und **In Reparatur** lösen die Zuordnung auf. Ausgabe, Rückgabe und Änderungen stehen im Geräteprotokoll und bei den beteiligten Personen. Im Profil lassen sich Geräte aus dem Lager direkt ausgeben.
+- Unter **Winkelstücke** ein Gerät mit eindeutiger Nummer anlegen. **Ausgegeben** erfordert ein aktives Profil. **Defekt**, **Im Lager** und **In Reparatur** lösen die Zuordnung auf. Ausgabe, Rückgabe und Änderungen stehen im Geräteprotokoll und bei den beteiligten Personen. Im Profil lassen sich Geräte aus dem Lager direkt ausgeben.
 - Die Suche richtet sich nach dem geöffneten Bereich. Im Saal funktionieren Name, Platz- und Gerätenummer, bei Winkelstücken Nummer, Status oder Person und bei Studenten Name oder Matrikelnummer.
 - Im geöffneten Platz führt **Gerätenummern** zu Phantomkopf und Knieanlasser. **←** und **→** wechseln den Platz, sofern kein Eingabefeld und kein Dialog aktiv ist. Die Einstellung für reduzierte Bewegung des Betriebssystems wird berücksichtigt.
 
@@ -92,7 +96,7 @@ Unter **Studenten → Straftestate** sind alle Einträge nach Datum aufgelistet 
 
 Lade vor dem Wechsel im bisherigen Kursboard unter **Einstellungen → Sicherung herunterladen** eine Sicherung herunter. Öffne Argos möglichst unter derselben Adresse im selben Browserprofil. Argos liest den vorherigen lokalen Bestand ein, solange noch kein Argos-Bestand gespeichert wurde. Die bisherigen Kursboard-Daten bleiben unverändert. Alte Sicherungsdateien kannst du auch über **Datensatz importieren** übernehmen. Dabei wird der aktuelle Bestand nach Bestätigung ersetzt. Zurückliegende Defekte ohne eindeutige Personenzuordnung bleiben im Geräte- und Platzverlauf.
 
-Argos arbeitet lokal mit IndexedDB. Es gibt keine automatische Synchronisierung, Benutzerkonten oder Zugriffskontrolle. Sichere Kursdaten regelmäßig und nutze für echte Fotos, Matrikelnummern und Bewertungen nur eine dafür freigegebene Umgebung. Speichere Sicherungsdateien und personenbezogene Berichte außerhalb des veröffentlichten Projektordners.
+Argos arbeitet lokal mit IndexedDB. Die optionale GitHub-Synchronisierung betrifft nur den technischen Reparaturstand. Es gibt keine eigene Benutzerverwaltung. Sichere Kursdaten regelmäßig und nutze für echte Fotos, Matrikelnummern und Bewertungen nur eine dafür freigegebene Umgebung. Speichere Sicherungsdateien und personenbezogene Berichte außerhalb des veröffentlichten Projektordners.
 
 ## Im Kurs
 
@@ -104,7 +108,7 @@ Argos arbeitet lokal mit IndexedDB. Es gibt keine automatische Synchronisierung,
 - **Beschriftung** – Aus, Platznummer oder Name. Bei engem Abstand zeigt die App Kurzformen. Der vollständige Name steht am Platz, bei größerem Zoom und beim Überfahren der Beschriftung. Im Innenraum haben nähere Beschriftungen Vorrang.
 - **Filter** – Besetzt färbt belegte Arbeitsplätze blau. Defekte färbt betroffene Geräte rot. Beide Filter lassen sich miteinander kombinieren. Kleine rote Markierungen zeigen betroffene Plätze auch bei ausgeschalteter Beschriftung. Die Zahl neben Defekte zählt offene Meldungen. In der Einzelansicht sind offene Defekte immer rot.
 - **Ansicht und Licht** – Ziehen zum Drehen, mit der rechten Maustaste ziehen zum Verschieben, Mausrad oder zwei Finger zum Zoomen. Das Fadenkreuz setzt die Ansicht zurück. Der Sonnenregler steuert das Umgebungslicht. Der Lampenschalter schaltet in der Übersicht alle Arbeitslampen und am Arbeitsplatz nur die zugehörige Lampe.
-- **Defekt melden** – Gerät im Modell oder in der Liste auswählen, **Defekt melden**, Datum und Beschreibung eintragen. Das gleiche Gerät erneut auswählen, um eine offene Meldung mit Reparaturdatum und optionaler Notiz abzuschließen. Mehrere Meldungen pro Gerät sind möglich.
+- **Defekt erfassen** – Gerät im Modell oder in der Liste auswählen, **Defekt erfassen**, Datum und Beschreibung eintragen. Das gleiche Gerät erneut auswählen, um eine offene Meldung mit Reparaturdatum und optionaler Notiz abzuschließen. Mehrere Meldungen pro Gerät sind möglich.
 - **Verläufe** – Das Gerät hat einen eigenen Verlauf. Am Platz zeigt **Verlauf** zusätzlich die Belegung und die Ereignisse aller sieben Geräte. **Protokoll** oben umfasst den gesamten Saal und bietet eine Liste aller offenen Defekte. Ein Klick auf eine Meldung öffnet das zugehörige Gerät.
 - **PDF-Export** – Das Meldedatum muss zwischen Anfangs- und Enddatum einschließlich beider Tage liegen. Der Export enthält den aktuellen Status einschließlich späterer Reparaturen. Namen aus der Platzzuordnung werden ausgelassen. Freitext wird unverändert ausgegeben.
 
@@ -123,7 +127,7 @@ Argos arbeitet lokal mit IndexedDB. Es gibt keine automatische Synchronisierung,
 
 ## Daten sichern
 
-Die App startet leer. Profile, Fotos, Winkelstücke, Bewertungen, Verlauf, Lichtschalter und Meldungen werden lokal im Speicher des verwendeten Browserprofils bzw. der installierten App abgelegt. Es gibt keine automatische Synchronisierung. Ein anderer Browser, ein anderer Port oder eine separat installierte Web-App kann einen eigenen Datenbestand haben.
+Die App startet leer. Profile, Fotos, Winkelstücke, Bewertungen, Verlauf, Lichtschalter und Meldungen werden lokal im Speicher des verwendeten Browserprofils bzw. der installierten App abgelegt. Ohne Keydatei bleiben alle Daten lokal. Ein anderer Browser, ein anderer Port oder eine separat installierte Web-App kann einen eigenen Datenbestand haben.
 
 Unter **Einstellungen → Datensatz exportieren** eine vollständige JSON-Datei mit Profilen, Fotos, Belegungen, Geräten, Abgaben, Ergebnissen, Straftestaten, Defekten, Protokollen und Anzeigeeinstellungen speichern. Über **Datensatz importieren** die Datei auswählen, die Vorschau prüfen und das Ersetzen des bisherigen Bestands bestätigen. Die Anzeigeeinstellungen lassen sich dabei optional übernehmen. Die JSON-Datei enthält personenbezogene Angaben im Klartext und sollte geschützt aufbewahrt werden. Vor dem Löschen von Websitedaten oder einem Wechsel unbedingt sichern. Der PDF-Bericht lässt sich nicht als Sicherung einlesen.
 

@@ -564,3 +564,13 @@ header{gap:16px}
 .webTools summary{cursor:pointer;font-size:14px;font-weight:600}
 .webTools code{display:block;font-size:12px;padding:4px 0}
 #webCalls{overflow-wrap:anywhere}
+#githubMenu{justify-content:flex-start;white-space:normal;text-align:left}
+#githubLabel{margin-left:auto;color:var(--muted);font-size:11px}
+#syncBadge{min-height:26px;width:26px;padding:0;color:var(--a);background:var(--tint)}
+#syncBadge.delayed{color:#96520e;background:#fff2d6}
+#syncBadge svg{width:16px}
+#syncTarget{overflow-wrap:anywhere}
+.repairFlow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding:14px;background:var(--tint);border-radius:14px;margin-bottom:12px}
+#syncForm .actions{justify-content:flex-start;flex-wrap:wrap}
+
+#syncError{color:var(--red)}
