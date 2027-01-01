@@ -574,3 +574,20 @@ header{gap:16px}
 #syncForm .actions{justify-content:flex-start;flex-wrap:wrap}
 
 #syncError{color:var(--red)}
+.flag{font-size:11px;display:inline-block;background:#fff0d6;color:#994b06;padding:3px 7px;border-radius:6px;margin-left:4px}
+.flag.sent,.dispatchItem b{background:#e1f4ef;color:#006259}
+.dispatchHeader,.dispatchItem>div,.dispatchHeader label,.dispatchItem label{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.dispatchHeader,.dispatchItem>div{justify-content:space-between}
+.dispatchHeader{position:sticky;top:0;background:white;padding:10px 0;z-index:1}
+.dispatchItem{padding:16px 1px;border-bottom:1px solid var(--line);display:grid;gap:7px}
+.dispatchItem b{padding:4px 8px;border-radius:6px;font-size:13px;overflow-wrap:anywhere}
+.dispatchItem p{white-space:pre-wrap;overflow-wrap:anywhere}
+.dispatchItem small,.dispatchItem p{padding-left:27px}
+.dispatchItem select{font-size:13px;max-width:100%;padding:8px;border:1px solid var(--line);border-radius:8px;background:white}
+.dispatchItem button{margin-left:auto}
+#records input[type=checkbox]{width:18px;height:18px;accent-color:var(--a);margin:0;cursor:pointer}
+.tabs:has(#unreported) button{padding:5px;font-size:13px;white-space:normal}
+#openFaults.waiting{position:relative}
+#openFaults.waiting::after{content:'';position:absolute;top:3px;right:4px;width:7px;height:7px;background:#d97706;border-radius:50%}
+dialog:has(#unreported[aria-pressed=true]) #records{max-height:60dvh}
+.tabs #unreported[aria-pressed=true]{background:var(--tint);color:#006e6a}

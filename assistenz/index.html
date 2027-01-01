@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f8fa">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Argos Assistenz">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; connect-src 'self' blob: data: https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Argos Assistenz</title>
+  <link rel="icon" href="../companion/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../companion/icon-192.png">
+  <link rel="manifest" href="app.webmanifest">
+  <link rel="stylesheet" href="../companion/style.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="assistenz.js"></script>
+</head>
+<body>
+  <header>
+    <div class="brand"><img src="../companion/icon.svg" width="34" height="34" alt=""> Argos <span>Assistenz</span></div>
+    <button class="icon" id="reload" aria-label="Jetzt abgleichen"><i data-icon="RefreshCw"></i></button>
+    <button class="icon" id="settings" aria-label="Einstellungen"><i data-icon="Settings"></i></button>
+  </header>
+  <main>
+    <section id="welcome" hidden>
+      <div class="splash"><i data-icon="Wrench"></i></div>
+      <h1>Assistenz verbinden</h1>
+      <p>Importiere die Keydatei für Argos Assistenz. Danach kannst du Defekte an Arbeitsplätzen und Winkelstücken für die Kursleitung erfassen.</p>
+      <button id="begin" class="primary"><i data-icon="KeyRound"></i>Keydatei einrichten</button>
+    </section>
+    <section id="board" hidden>
+      <div class="status"><span id="state" role="status"></span><button id="who"></button></div>
+      <p id="issue" hidden></p>
+      <h1>Defekt erfassen</h1>
+      <nav id="switcher" aria-label="Art des Defekts">
+        <button data-type="device" aria-pressed="true"><i data-icon="Armchair"></i>Arbeitsplatz</button>
+        <button data-type="tool" aria-pressed="false"><i data-icon="Wrench"></i>Winkelstück</button>
+      </nav>
+      <section id="seats">
+        <div class="title picker"><h3>Platz wählen</h3><nav aria-label="Ansicht">
+          <button data-mode="model" aria-pressed="true"><i data-icon="Box"></i>3D</button>
+          <button data-mode="list" aria-pressed="false"><i data-icon="List"></i>Liste</button>
+        </nav></div>
+        <div id="room">
+          <div id="stage" data-model="../saal.glb"></div><canvas id="thermal" hidden></canvas><div id="labels"></div>
+          <div id="loading">Saal wird geladen …</div>
+          <div class="zoom"><button id="plus" class="icon" aria-label="Vergrößern"><i data-icon="Plus"></i></button><button id="minus" class="icon" aria-label="Verkleinern"><i data-icon="Minus"></i></button><button id="reset" class="icon" aria-label="Ansicht zurücksetzen"><i data-icon="RotateCcw"></i></button></div>
+        </div>
+        <div id="grid" hidden></div>
+        <p id="help">Platz antippen, um ein Gerät auszuwählen.</p>
+      </section>
+      <form class="stack" id="tool" hidden>
+        <label>Winkelstücknummer<input id="number" placeholder="z. B. W-012" required maxlength="48" autocomplete="off"></label>
+        <button class="primary">Weiter<i data-icon="ChevronRight"></i></button>
+      </form>
+    </section>
+  </main>
+  <dialog id="dialog" aria-labelledby="modalTitle"></dialog>
+  <div id="toast" hidden role="status"></div>
+</body>
+</html>

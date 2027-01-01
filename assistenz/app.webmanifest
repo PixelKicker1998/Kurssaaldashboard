@@ -1,0 +1,24 @@
+{
+  "id": "./",
+  "name": "Argos Assistenz",
+  "short_name": "Argos Assistenz",
+  "description": "Defekte im Kurssaal erfassen",
+  "lang": "de",
+  "start_url": "./",
+  "display": "standalone",
+  "scope": "./",
+  "theme_color": "#f5f8fa",
+  "background_color": "#eef3f6",
+  "icons": [
+    {
+      "src": "../companion/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "../companion/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

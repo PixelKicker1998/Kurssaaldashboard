@@ -4,9 +4,9 @@ Die fertige PWA enthält das 3D-Modell mit 63 Plätzen, Studentenprofile, Winkel
 
 **Update einer bestehenden Installation** – Zuerst eine Sicherung herunterladen. Die Dateien im bestehenden Repository bei gleicher Adresse ersetzen. Nach der Bereitstellung die Website bei Bedarf zweimal online neu laden, bis Argos erscheint.
 
-## Techniker-App und optionale Synchronisierung
+## Assistenz, Technik und optionale Synchronisierung
 
-Den Unterordner **companion/** unverändert mit hochladen. Unter **GitHub-Sync.md** findest du die Einrichtung für das separate private Daten-Repository. Editor und Keydateien niemals mit veröffentlichen.
+Beide Unterordner **assistenz/** und **companion/** unverändert mit hochladen. Alle drei Apps gemeinsam aktualisieren. In der Assistenz werden Defekte erfasst, Main gibt Aufträge frei und die Technik bestätigt Reparaturen. Unter **GitHub-Sync.md** findest du die Einrichtung für das separate private Daten-Repository. Editor und Keydateien niemals mit veröffentlichen.
 
 ## Veröffentlichen
 
@@ -25,7 +25,7 @@ Die [GitHub-Anleitung zur Veröffentlichung aus einem Branch](https://docs.githu
 
 ## Kursdaten übernehmen
 
-Die App speichert Daten im jeweiligen Browserprofil. Sie hat kein gemeinsames Benutzerkonto und synchronisiert nur bei eingerichteter GitHub-Verbindung die technischen Reparaturstände. Eine neue Webadresse hat einen eigenen Datenbestand gegenüber der bisherigen lokalen App.
+Die App speichert Daten im jeweiligen Browserprofil. Sie hat kein gemeinsames Benutzerkonto und synchronisiert nur bei eingerichteter GitHub-Verbindung die technischen Reparaturstände, Hinweise der Assistenz und eingetragene Namen oder Kürzel der Mitarbeitenden. Eine neue Webadresse hat einen eigenen Datenbestand gegenüber der bisherigen lokalen App.
 
 1. Wähle in deiner bisherigen lokalen App **Zahnrad → Datensatz exportieren** (in früheren Versionen **Sicherung herunterladen**).
 2. Öffne die neue App dort, wo du sie dauerhaft nutzen möchtest. Falls du die PWA installieren möchtest, installiere sie vor dem Import.
@@ -96,13 +96,14 @@ Unter **Studenten → Straftestate** sind alle Einträge nach Datum aufgelistet 
 
 Lade vor dem Wechsel im bisherigen Kursboard unter **Einstellungen → Sicherung herunterladen** eine Sicherung herunter. Öffne Argos möglichst unter derselben Adresse im selben Browserprofil. Argos liest den vorherigen lokalen Bestand ein, solange noch kein Argos-Bestand gespeichert wurde. Die bisherigen Kursboard-Daten bleiben unverändert. Alte Sicherungsdateien kannst du auch über **Datensatz importieren** übernehmen. Dabei wird der aktuelle Bestand nach Bestätigung ersetzt. Zurückliegende Defekte ohne eindeutige Personenzuordnung bleiben im Geräte- und Platzverlauf.
 
-Argos arbeitet lokal mit IndexedDB. Die optionale GitHub-Synchronisierung betrifft nur den technischen Reparaturstand. Es gibt keine eigene Benutzerverwaltung. Sichere Kursdaten regelmäßig und nutze für echte Fotos, Matrikelnummern und Bewertungen nur eine dafür freigegebene Umgebung. Speichere Sicherungsdateien und personenbezogene Berichte außerhalb des veröffentlichten Projektordners.
+Argos arbeitet lokal mit IndexedDB. Die optionale GitHub-Synchronisierung überträgt technische Reparaturstände, Assistenzhinweise und die angegebenen Namen oder Kürzel. Es gibt keine eigene Benutzerverwaltung. Sichere Kursdaten regelmäßig und nutze für echte Fotos, Matrikelnummern und Bewertungen nur eine dafür freigegebene Umgebung. Speichere Sicherungsdateien und personenbezogene Berichte außerhalb des veröffentlichten Projektordners.
 
 ## Im Kurs
 
 - **Excel-Import** – Oben „Belegung“ oder im Menü „Einstellungen → Excel-Import und Belegung“ wählen. Dort gibt es eine Excel-Vorlage mit 63 Platznummern. Die Namen kommen in die gelbe Spalte. Auch eigene .xlsx- und .xls-Dateien bis 20 MB funktionieren. Die Datei wird lokal verarbeitet. Bei Bedarf Blatt, erste Datenzeile und Spalten wählen. Vor- und Nachname können getrennt stehen. Die Vorschau zeigt bisherige und neue Namen. Doppelte und ungültige Platznummern werden gemeldet. Leere Namen und fehlende Plätze ändern die Belegung nicht.
 - **Kurswechsel** – Unter „Belegung → Alle Namen zurücksetzen“ mit Bestätigung alle Plätze freigeben. Namen in früheren Protokolleinträgen, Defekte, Reparaturen und Lampeneinstellungen bleiben erhalten.
-- **Offene Defekte** – Über „Liste“ neben „Defekte“, das Menü oder „Protokoll → Offene Defekte“ alle offenen Meldungen anzeigen. Jede Meldung öffnet das zugehörige Gerät. Der PDF-Export aus dieser Liste enthält nur offene Defekte.
+- **Offene Defekte** – Über „Liste“ neben „Defekte“, das Menü oder „Protokoll → Offene Platzdefekte“ alle offenen Meldungen anzeigen. Jede Meldung öffnet das zugehörige Gerät. Der PDF-Export aus dieser Liste enthält nur offene Defekte.
+- **Weitergabe** – In **Protokoll → Nicht gemeldet** stehen Platzdefekte und defekte Winkelstücke mit hinterlegten Nummern. Geräte einzeln als gemeldet markieren oder Winkelstücke zur Reparatur abgeben. Mehrere Einträge mit den Kontrollkästchen auswählen und die gemeinsame Weitergabe bestätigen. Nur freigegebene Fälle erscheinen nach dem Abgleich in Technik.
 - **Platz öffnen** – Einen Arbeitsplatz direkt anklicken oder mit **⌘ K** nach Name oder Platznummer suchen. Die Pfeiltasten und Enter wählen einen Treffer. Der Stuhl fährt zurück. Alle anderen Plätze erscheinen grau, bis du zur Übersicht zurückkehrst. Die Pfeile wechseln zum vorherigen oder nächsten Platz. **Esc** schließt einen Dialog oder führt zur vorherigen Raumansicht.
 - **Belegen** – Namen eingeben und mit dem Häkchen oder Enter bestätigen. Der Papierkorb hebt die Zuordnung nach Bestätigung auf. Die bisherigen Einträge bleiben im Verlauf.
 - **Beschriftung** – Aus, Platznummer oder Name. Bei engem Abstand zeigt die App Kurzformen. Der vollständige Name steht am Platz, bei größerem Zoom und beim Überfahren der Beschriftung. Im Innenraum haben nähere Beschriftungen Vorrang.

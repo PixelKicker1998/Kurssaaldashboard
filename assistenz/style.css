@@ -1,0 +1,23 @@
+h1{margin-top:16px}
+nav svg{width:17px}
+#tool,.picker{margin:22px 0 12px}
+.picker nav button{min-height:32px;padding-inline:12px}
+#room{height:clamp(335px,54svh,550px);position:relative;overflow:hidden;border:1px solid #d5e0e6;border-radius:20px;background:#e6edf1;isolation:isolate}
+#stage,#labels,#loading{position:absolute;inset:0}
+#stage canvas{display:block;touch-action:none}
+#labels{pointer-events:none;overflow:hidden}
+.tag{position:absolute;pointer-events:auto;left:0;top:0;min-height:0;padding:4px;color:#213b4d;font-size:11px;background:#fffffff5;border:1px solid #aec1cd;font-weight:690;box-shadow:0 2px 6px #19314d2b;border-radius:6px;display:block}
+.tag:hover,#grid button:hover,.parts button:hover{background:var(--a);color:white}
+#loading{display:grid;place-items:center;background:#e6edf1;color:var(--muted)}
+.zoom{position:absolute;bottom:8px;right:8px;display:grid;gap:4px}
+.zoom button{min-height:38px;width:38px}
+#grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px 5px}
+#grid button{background:white;border:1px solid var(--line);border-radius:11px;padding:0;min-width:0;min-height:42px}
+#help{text-align:center;font-size:13px;margin:12px}
+.parts{display:grid}
+.parts button{justify-content:flex-start;padding:10px 6px;text-align:left;min-height:52px}
+.parts svg{margin-left:auto}
+.parts span{background:var(--tint);display:grid;place-items:center;color:var(--a);width:29px;height:29px;border-radius:9px}
+label{display:grid;gap:8px;font-size:14px;font-weight:600}
+#capture input,#capture select,#tool input{font-size:16px;font-weight:400}
+@media(max-width:370px){.brand{font-size:18px;gap:4px}.brand img{width:29px}.brand span{font-size:14px}nav button{gap:4px}}
